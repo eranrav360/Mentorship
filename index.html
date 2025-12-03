@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שאלון חניכה - ניהול פרויקטים</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .intro {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-right: 4px solid #667eea;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .rating-group {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .rating-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .rating-scale {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .rating-option {
+            flex: 1;
+            min-width: 60px;
+        }
+
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+
+        .rating-option label {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: normal;
+        }
+
+        .rating-option input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .rating-option label:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .scale-legend {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .category-title {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #721c24;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .rating-scale {
+                gap: 5px;
+            }
+
+            .rating-option {
+                min-width: 50px;
+            }
+
+            .rating-option label {
+                padding: 8px 5px;
+                font-size: 0.9em;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 שאלון מיפוי צרכים לחניכה</h1>
+        <p class="subtitle">ניהול פרויקטים</p>
+
+        <div class="intro">
+            <p><strong>היי! 👋</strong></p>
+            <p>השאלון הזה נועד לעזור לנו להבין ביחד את נקודות החוזקה שלך ואת התחומים שבהם תרצי להתפתח. אין תשובות נכונות או לא נכונות - חשוב שתהיי כנה ופתוחה כדי שנוכל לבנות תוכנית חניכה מותאמת אישית עבורך.</p>
+        </div>
+
+        <div class="warning-box" id="configWarning">
+            ⚠️ <strong>שים לב:</strong> יש לעדכן את ה-GOOGLE_SCRIPT_URL בקוד לפני השימוש!
+        </div>
+
+        <div class="info-box">
+            ℹ️ <strong>טיפ:</strong> השאלון לוקח כ-15-20 דקות למילוי. מומלץ למלא במקום שקט ולהקדיש זמן למחשבה על כל שאלה.
+        </div>
+
+        <form id="mentoringForm">
+            <!-- פרטים אישיים -->
+            <div class="section">
+                <div class="form-group">
+                    <label for="name">שם מלא <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">תאריך מילוי</label>
+                    <input type="date" id="date" name="date">
+                </div>
+            </div>
+
+            <!-- חלק א': הערכה עצמית -->
+            <div class="section">
+                <h2 class="section-title">חלק א': הערכה עצמית</h2>
+                <p style="margin-bottom: 20px; color: #666;">דרגי את עצמך בכל תחום (1 = זקוקה לפיתוח משמעותי, 5 = חזקה מאוד)</p>
+
+                <!-- תכנון וארגון -->
+                <h3 class="category-title">📋 תכנון וארגון</h3>
+
+                <div class="rating-group">
+                    <span class="rating-label">יכולת לפרק משימות מורכבות לשלבים ברורים</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="planning1_1" name="planning1" value="1" required>
+                            <label for="planning1_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning1_2" name="planning1" value="2">
+                            <label for="planning1_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning1_3" name="planning1" value="3">
+                            <label for="planning1_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning1_4" name="planning1" value="4">
+                            <label for="planning1_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning1_5" name="planning1" value="5">
+                            <label for="planning1_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">ניהול זמנים ותעדוף משימות</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="planning2_1" name="planning2" value="1" required>
+                            <label for="planning2_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning2_2" name="planning2" value="2">
+                            <label for="planning2_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning2_3" name="planning2" value="3">
+                            <label for="planning2_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning2_4" name="planning2" value="4">
+                            <label for="planning2_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning2_5" name="planning2" value="5">
+                            <label for="planning2_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">יכולת להעריך סיכונים מראש</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="planning3_1" name="planning3" value="1" required>
+                            <label for="planning3_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning3_2" name="planning3" value="2">
+                            <label for="planning3_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning3_3" name="planning3" value="3">
+                            <label for="planning3_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning3_4" name="planning3" value="4">
+                            <label for="planning3_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="planning3_5" name="planning3" value="5">
+                            <label for="planning3_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- תקשורת -->
+                <h3 class="category-title">💬 תקשורת</h3>
+
+                <div class="rating-group">
+                    <span class="rating-label">תקשורת ברורה ומדויקת בכתב (מיילים, דוחות)</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="communication1_1" name="communication1" value="1" required>
+                            <label for="communication1_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication1_2" name="communication1" value="2">
+                            <label for="communication1_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication1_3" name="communication1" value="3">
+                            <label for="communication1_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication1_4" name="communication1" value="4">
+                            <label for="communication1_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication1_5" name="communication1" value="5">
+                            <label for="communication1_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">הנחיית פגישות וניהול דיונים</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="communication2_1" name="communication2" value="1" required>
+                            <label for="communication2_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication2_2" name="communication2" value="2">
+                            <label for="communication2_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication2_3" name="communication2" value="3">
+                            <label for="communication2_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication2_4" name="communication2" value="4">
+                            <label for="communication2_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication2_5" name="communication2" value="5">
+                            <label for="communication2_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">מתן ועדכון סטטוס לבעלי עניין</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="communication3_1" name="communication3" value="1" required>
+                            <label for="communication3_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication3_2" name="communication3" value="2">
+                            <label for="communication3_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication3_3" name="communication3" value="3">
+                            <label for="communication3_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication3_4" name="communication3" value="4">
+                            <label for="communication3_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="communication3_5" name="communication3" value="5">
+                            <label for="communication3_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ניהול אנשים -->
+                <h3 class="category-title">👥 ניהול אנשים</h3>
+
+                <div class="rating-group">
+                    <span class="rating-label">יכולת לתאם בין גורמים שונים</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="people1_1" name="people1" value="1" required>
+                            <label for="people1_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people1_2" name="people1" value="2">
+                            <label for="people1_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people1_3" name="people1" value="3">
+                            <label for="people1_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people1_4" name="people1" value="4">
+                            <label for="people1_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people1_5" name="people1" value="5">
+                            <label for="people1_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">טיפול בקונפליקטים או מצבי לחץ</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="people2_1" name="people2" value="1" required>
+                            <label for="people2_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people2_2" name="people2" value="2">
+                            <label for="people2_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people2_3" name="people2" value="3">
+                            <label for="people2_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people2_4" name="people2" value="4">
+                            <label for="people2_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people2_5" name="people2" value="5">
+                            <label for="people2_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">מתן משוב ועבודה עם חברי צוות</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="people3_1" name="people3" value="1" required>
+                            <label for="people3_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people3_2" name="people3" value="2">
+                            <label for="people3_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people3_3" name="people3" value="3">
+                            <label for="people3_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people3_4" name="people3" value="4">
+                            <label for="people3_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="people3_5" name="people3" value="5">
+                            <label for="people3_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- חשיבה אנליטית -->
+                <h3 class="category-title">🧠 חשיבה אנליטית</h3>
+
+                <div class="rating-group">
+                    <span class="rating-label">ניתוח בעיות ומציאת פתרונות</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="analytical1_1" name="analytical1" value="1" required>
+                            <label for="analytical1_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical1_2" name="analytical1" value="2">
+                            <label for="analytical1_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical1_3" name="analytical1" value="3">
+                            <label for="analytical1_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical1_4" name="analytical1" value="4">
+                            <label for="analytical1_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical1_5" name="analytical1" value="5">
+                            <label for="analytical1_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">קבלת החלטות מבוססות נתונים</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="analytical2_1" name="analytical2" value="1" required>
+                            <label for="analytical2_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical2_2" name="analytical2" value="2">
+                            <label for="analytical2_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical2_3" name="analytical2" value="3">
+                            <label for="analytical2_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical2_4" name="analytical2" value="4">
+                            <label for="analytical2_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical2_5" name="analytical2" value="5">
+                            <label for="analytical2_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">גמישות והסתגלות לשינויים</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="analytical3_1" name="analytical3" value="1" required>
+                            <label for="analytical3_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical3_2" name="analytical3" value="2">
+                            <label for="analytical3_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical3_3" name="analytical3" value="3">
+                            <label for="analytical3_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical3_4" name="analytical3" value="4">
+                            <label for="analytical3_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="analytical3_5" name="analytical3" value="5">
+                            <label for="analytical3_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- כלים טכניים -->
+                <h3 class="category-title">🛠️ כלים טכניים</h3>
+
+                <div class="rating-group">
+                    <span class="rating-label">שליטה בכלי ניהול פרויקטים (Excel, Jira, Asana וכו')</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="technical1_1" name="technical1" value="1" required>
+                            <label for="technical1_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="technical1_2" name="technical1" value="2">
+                            <label for="technical1_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="technical1_3" name="technical1" value="3">
+                            <label for="technical1_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="technical1_4" name="technical1" value="4">
+                            <label for="technical1_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="technical1_5" name="technical1" value="5">
+                            <label for="technical1_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <span class="rating-label">הכנת מצגות ודוחות</span>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="technical2_1" name="technical2" value="1" required>
+                            <label for="technical2_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="technical2_2" name="technical2" value="2">
+                            <label for="technical2_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="technical2_3" name="technical2" value="3">
+                            <label for="technical2_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="technical2_4" name="technical2" value="4">
+                            <label for="technical2_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="technical2_5" name="technical2" value="5">
+                            <label for="technical2_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scale-legend">
+                    <span>1 = זקוקה לפיתוח משמעותי</span>
+                    <span>5 = חזקה מאוד</span>
+                </div>
+            </div>
+
+            <!-- חלק ב': שאלות פתוחות -->
+            <div class="section">
+                <h2 class="section-title">חלק ב': שאלות פתוחות</h2>
+
+                <div class="form-group">
+                    <label for="experience">1. ניסיון קודם <span class="required">*</span><br>
+                    <small style="color: #666;">תארי פרויקט או יוזמה שהובלת (גם קטנים). מה היה התפקיד שלך? מה עבד טוב ומה היה מאתגר?</small></label>
+                    <textarea id="experience" name="experience" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="strengths">2. חוזקות <span class="required">*</span><br>
+                    <small style="color: #666;">מה את מזהה כשלושת החוזקות המרכזיות שלך שיתרמו לתפקיד של ניהול פרויקטים?</small></label>
+                    <textarea id="strengths" name="strengths" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="challenges">3. אתגרים <span class="required">*</span><br>
+                    <small style="color: #666;">באילו מצבים או משימות את מרגישה פחות בטוחה? מה גורם לך ללחץ בעבודה?</small></label>
+                    <textarea id="challenges" name="challenges" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="learningStyle">4. סגנון למידה <span class="required">*</span><br>
+                    <small style="color: #666;">איך את הכי אוהבת ללמוד? (עשייה מעשית, צפייה ולמידה, קריאה, משוב ישיר...)</small></label>
+                    <textarea id="learningStyle" name="learningStyle" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="goals">5. מטרות <span class="required">*</span><br>
+                    <small style="color: #666;">איפה את רוצה להיות בעוד שנה מבחינה מקצועית? מה חשוב לך להשיג בתהליך החניכה?</small></label>
+                    <textarea id="goals" name="goals" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="support">6. תמיכה <span class="required">*</span><br>
+                    <small style="color: #666;">באיזה סוג תמיכה או משאבים את מרגישה שתצטרכי כדי להצליח?</small></label>
+                    <textarea id="support" name="support" required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">שליחת שאלון 🚀</button>
+        </form>
+
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p style="margin-top: 15px; color: #667eea;">שולח את השאלון...</p>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            <h3>✅ השאלון נשלח בהצלחה!</h3>
+            <p>תודה רבה! התשובות שלך נשמרו במערכת והמנטור שלך קיבל התראה.</p>
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            <h3>❌ אופס! משהו השתבש</h3>
+            <p id="errorText">לא הצלחנו לשלוח את השאלון. אנא נסי שוב או צרי קשר עם המנטור שלך.</p>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ חשוב: עדכן את ה-URL הזה לאחר יצירת ה-Google Apps Script
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDKZTs-JzDiaAcwKLn--SMiOB_tglUL6hPhnGIbOEBDinfl4bmOWTW14mlbqC1eC1n/exec';
+
+        // Check if URL is configured
+        if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+            console.warn('Google Script URL is not configured!');
+        } else {
+            document.getElementById('configWarning').style.display = 'none';
+        }
+
+        // Set today's date by default
+        document.getElementById('date').valueAsDate = new Date();
+
+        document.getElementById('mentoringForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Check if URL is configured
+            if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                alert('השאלון עדיין לא מוגדר. אנא צור קשר עם המנטור שלך.');
+                return;
+            }
+
+            // Disable submit button and show loading
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+
+            // Collect form data
+            const formData = {
+                timestamp: new Date().toISOString(),
+                personalInfo: {
+                    name: document.getElementById('name').value,
+                    date: document.getElementById('date').value
+                },
+                selfAssessment: {
+                    planningAndOrganization: {
+                        taskBreakdown: parseInt(document.querySelector('input[name="planning1"]:checked').value),
+                        timeManagement: parseInt(document.querySelector('input[name="planning2"]:checked').value),
+                        riskAssessment: parseInt(document.querySelector('input[name="planning3"]:checked').value)
+                    },
+                    communication: {
+                        writtenCommunication: parseInt(document.querySelector('input[name="communication1"]:checked').value),
+                        meetingFacilitation: parseInt(document.querySelector('input[name="communication2"]:checked').value),
+                        statusUpdates: parseInt(document.querySelector('input[name="communication3"]:checked').value)
+                    },
+                    peopleManagement: {
+                        coordination: parseInt(document.querySelector('input[name="people1"]:checked').value),
+                        conflictResolution: parseInt(document.querySelector('input[name="people2"]:checked').value),
+                        feedback: parseInt(document.querySelector('input[name="people3"]:checked').value)
+                    },
+                    analyticalThinking: {
+                        problemSolving: parseInt(document.querySelector('input[name="analytical1"]:checked').value),
+                        dataBasedDecisions: parseInt(document.querySelector('input[name="analytical2"]:checked').value),
+                        adaptability: parseInt(document.querySelector('input[name="analytical3"]:checked').value)
+                    },
+                    technicalTools: {
+                        projectManagementTools: parseInt(document.querySelector('input[name="technical1"]:checked').value),
+                        presentationsReports: parseInt(document.querySelector('input[name="technical2"]:checked').value)
+                    }
+                },
+                openQuestions: {
+                    experience: document.getElementById('experience').value,
+                    strengths: document.getElementById('strengths').value,
+                    challenges: document.getElementById('challenges').value,
+                    learningStyle: document.getElementById('learningStyle').value,
+                    goals: document.getElementById('goals').value,
+                    support: document.getElementById('support').value
+                }
+            };
+
+            // Calculate averages
+            const sa = formData.selfAssessment;
+            sa.planningAndOrganization.average = ((sa.planningAndOrganization.taskBreakdown + 
+                sa.planningAndOrganization.timeManagement + 
+                sa.planningAndOrganization.riskAssessment) / 3).toFixed(2);
+            
+            sa.communication.average = ((sa.communication.writtenCommunication + 
+                sa.communication.meetingFacilitation + 
+                sa.communication.statusUpdates) / 3).toFixed(2);
+            
+            sa.peopleManagement.average = ((sa.peopleManagement.coordination + 
+                sa.peopleManagement.conflictResolution + 
+                sa.peopleManagement.feedback) / 3).toFixed(2);
+            
+            sa.analyticalThinking.average = ((sa.analyticalThinking.problemSolving + 
+                sa.analyticalThinking.dataBasedDecisions + 
+                sa.analyticalThinking.adaptability) / 3).toFixed(2);
+            
+            sa.technicalTools.average = ((sa.technicalTools.projectManagementTools + 
+                sa.technicalTools.presentationsReports) / 2).toFixed(2);
+
+            sa.overallAverage = (
+                (parseFloat(sa.planningAndOrganization.average) +
+                parseFloat(sa.communication.average) +
+                parseFloat(sa.peopleManagement.average) +
+                parseFloat(sa.analyticalThinking.average) +
+                parseFloat(sa.technicalTools.average)) / 5
+            ).toFixed(2);
+
+            try {
+                // Send to Google Sheets
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Important for Google Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                // Note: with no-cors mode, we can't read the response
+                // We'll assume success if no error was thrown
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('mentoringForm').reset();
+                    document.getElementById('date').valueAsDate = new Date();
+                    submitBtn.disabled = false;
+                }, 3000);
+
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorText').textContent = 'שגיאה בשליחה: ' + error.message;
+                document.getElementById('errorMessage').scrollIntoView({ behavior: 'smooth' });
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
